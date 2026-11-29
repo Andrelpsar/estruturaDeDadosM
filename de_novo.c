@@ -4,11 +4,20 @@
 
 
 struct Contato{
+   //conteúdo
    char nome [51];
    char cpf[12];
-   int valor ;
-   struct Contato *prox;
+   int valor;
+   //next
+   struct Contato *prox; //null
 };
+/*
+                           []       ->
+                           fábio    []       ->
+                                    maria    []      ->
+                                             joão    null
+*/
+
 typedef struct Contato Pessoa;
 
 void inserir(Pessoa *cabeca, int valor, char *cpf);
@@ -66,7 +75,7 @@ void libera(Pessoa* cabeca){
 while(atual !=NULL){
    liberado = atual;
    atual = atual -> prox;
-free(liberado);
+   free(liberado); 
    }
 
 }
